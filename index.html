@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IT Pulse: афиша IT-мероприятий для студентов. Хакатоны, мастер-классы, соревнования и встречи.">
+    <meta name="author" content="Шушанов Алишер">
+    <title>IT Pulse | Афиша IT-мероприятий</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS 5.3.9 (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Собственные стили -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Тема применяется до отрисовки страницы, чтобы не было вспышки светлого фона -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-bs-theme', saved || (dark ? 'dark' : 'light'));
+        })();
+    </script>
+</head>
+<body>
+
+<!-- Задание 1, пункт 7: подключение Bootstrap проверялось временной кнопкой
+     <button class="btn btn-success">Тест</button>, после проверки кнопка удалена. -->
+
+<!-- ===================== Задание 2. Navbar ===================== -->
+<nav class="navbar navbar-expand-lg bg-dark sticky-top shadow-sm site-navbar" data-bs-theme="dark" aria-label="Главное меню">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#home">
+            <span class="brand-mark"><i class="bi bi-activity" aria-hidden="true"></i></span>
+            IT Pulse
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainMenu"
+                aria-controls="mainMenu"
+                aria-expanded="false"
+                aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#home">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#events">Мероприятия</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">О проекте</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacts">Контакты</a>
+                </li>
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                    <button class="btn btn-outline-light btn-sm theme-toggle" type="button" id="themeToggle"
+                            aria-label="Переключить тему оформления">
+                        <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                        <span class="ms-1 d-lg-none">Сменить тему</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== Задание 3. Hero ===================== -->
+<header id="home" class="hero bg-primary text-white text-center py-5">
+    <div class="container py-lg-5 position-relative">
+        <span class="badge rounded-pill text-bg-light text-primary px-3 py-2 mb-3 fw-semibold">
+            <i class="bi bi-calendar-event me-1" aria-hidden="true"></i> Сезон зима 2026/27
+        </span>
+        <h1 class="display-4 fw-bold mb-3">Открой для себя мир IT!</h1>
+        <p class="lead mb-0 mx-auto hero-lead">
+            Участвуй в хакатонах и конкурсах, прокачивай навыки на мастер-классах
+            и находи единомышленников среди студентов со всего города.
+        </p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
+            <a href="#events" class="btn btn-light btn-lg px-4 fw-semibold">
+                <i class="bi bi-grid-3x3-gap me-1" aria-hidden="true"></i> Смотреть мероприятия
+            </a>
+            <a href="#about" class="btn btn-outline-light btn-lg px-4">Узнать больше</a>
+        </div>
+        <ul class="list-inline hero-facts mt-5 mb-0 small">
+            <li class="list-inline-item"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Участие бесплатное</li>
+            <li class="list-inline-item"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Студенты всех курсов</li>
+            <li class="list-inline-item"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Сертификаты участникам</li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- ===================== Задание 4. Alerts ===================== -->
+    <section class="container mt-4" aria-label="Уведомления">
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+            <i class="bi bi-check-circle-fill fs-5" aria-hidden="true"></i>
+            <div><strong>Регистрация открыта!</strong> Можно записаться на IT Hackathon и SQL Challenge.</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+        </div>
+        <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center gap-2 mb-0" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-5" aria-hidden="true"></i>
+            <div>Количество мест на Code Battle ограничено: осталось 8 мест.</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+        </div>
+    </section>
+
+    <!-- ===================== Задания 5-7. Grid, Cards, Buttons, Badges ===================== -->
+    <section id="events" class="section py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="section-title fw-bold">Предстоящие мероприятия</h2>
+                <p class="text-body-secondary mb-0">Выбери событие по душе и нажми «Подробнее», чтобы узнать условия участия.</p>
+            </div>
+
+            <!-- Доп. задания: поиск, фильтрация, счётчик -->
+            <div class="toolbar card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-12 col-lg-4">
+                            <label for="searchInput" class="visually-hidden">Поиск по названию</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                                <input type="search" class="form-control" id="searchInput"
+                                       placeholder="Поиск по названию..." autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-8">
+                            <div class="d-flex flex-wrap gap-2 justify-content-lg-end" id="filterButtons" role="group" aria-label="Фильтр по категориям">
+                                <button type="button" class="btn btn-sm btn-primary filter-btn" data-filter="all">Все</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="hackathon">Хакатон</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="workshop">Мастер-класс</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="coding">Программирование</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="db">Базы данных</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="design">Веб-дизайн</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filter-btn" data-filter="meetup">Встреча</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-3 small" aria-live="polite">
+                        <span class="badge rounded-pill text-bg-primary">
+                            Показано: <span id="shownCount">6</span> из <span id="totalCount">6</span>
+                        </span>
+                        <span class="badge rounded-pill text-bg-success">
+                            Доступно для записи: <span id="availableCount">5</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сетка: смартфон 1 в строке (col-12), планшет 2 (col-md-6), компьютер 3 (col-lg-4) -->
+            <div class="row g-4" id="eventsGrid">
+
+                <!-- Карточка 1 -->
+                <div class="col-12 col-md-6 col-lg-4 event-col" data-category="hackathon" data-status="open">
+                    <article class="card event-card h-100 shadow-sm" style="--accent: 37, 99, 235;">
+                        <div class="card-header event-card__head border-0">
+                            <i class="bi bi-code-slash" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-success">Регистрация открыта</span>
+                                <span class="event-category">Хакатон</span>
+                            </div>
+                            <h3 class="card-title h5 fw-bold event-title">IT Hackathon</h3>
+                            <p class="card-text text-body-secondary">48 часов командной разработки. Придумай продукт, собери прототип и защити его перед жюри.</p>
+                            <p class="event-date small mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>15 декабря 2026 г.</p>
+                            <button type="button" class="btn btn-primary w-100 mt-auto"
+                                    data-bs-toggle="modal" data-bs-target="#eventModal" data-event="hackathon">
+                                Подробнее
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="col-12 col-md-6 col-lg-4 event-col" data-category="workshop" data-status="soon">
+                    <article class="card event-card h-100 shadow-sm" style="--accent: 124, 58, 237;">
+                        <div class="card-header event-card__head border-0">
+                            <i class="bi bi-robot" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-info">Скоро</span>
+                                <span class="event-category">Мастер-класс</span>
+                            </div>
+                            <h3 class="card-title h5 fw-bold event-title">AI Workshop</h3>
+                            <p class="card-text text-body-secondary">Практикум по искусственному интеллекту: обучаем свою первую нейросеть на Python.</p>
+                            <p class="event-date small mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>18 декабря 2026 г.</p>
+                            <button type="button" class="btn btn-primary w-100 mt-auto"
+                                    data-bs-toggle="modal" data-bs-target="#eventModal" data-event="ai">
+                                Подробнее
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="col-12 col-md-6 col-lg-4 event-col" data-category="coding" data-status="few">
+                    <article class="card event-card h-100 shadow-sm" style="--accent: 22, 163, 74;">
+                        <div class="card-header event-card__head border-0">
+                            <i class="bi bi-trophy" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-warning">Мало мест</span>
+                                <span class="event-category">Программирование</span>
+                            </div>
+                            <h3 class="card-title h5 fw-bold event-title">Code Battle</h3>
+                            <p class="card-text text-body-secondary">Олимпиадные задачи на скорость. Пять раундов, живой рейтинг и призы для лучших.</p>
+                            <p class="event-date small mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>20 декабря 2026 г.</p>
+                            <button type="button" class="btn btn-primary w-100 mt-auto"
+                                    data-bs-toggle="modal" data-bs-target="#eventModal" data-event="battle">
+                                Подробнее
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="col-12 col-md-6 col-lg-4 event-col" data-category="db" data-status="open">
+                    <article class="card event-card h-100 shadow-sm" style="--accent: 220, 38, 38;">
+                        <div class="card-header event-card__head border-0">
+                            <i class="bi bi-database" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-success">Регистрация открыта</span>
+                                <span class="event-category">Базы данных</span>
+                            </div>
+                            <h3 class="card-title h5 fw-bold event-title">SQL Challenge</h3>
+                            <p class="card-text text-body-secondary">Серия задач на запросы, JOIN и оптимизацию. Подойдёт и новичкам, и тем, кто уже работал с PostgreSQL.</p>
+                            <p class="event-date small mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>24 декабря 2026 г.</p>
+                            <button type="button" class="btn btn-primary w-100 mt-auto"
+                                    data-bs-toggle="modal" data-bs-target="#eventModal" data-event="sql">
+                                Подробнее
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Карточка 5 -->
+                <div class="col-12 col-md-6 col-lg-4 event-col" data-category="design" data-status="soon">
+                    <article class="card event-card h-100 shadow-sm" style="--accent: 217, 119, 6;">
+                        <div class="card-header event-card__head border-0">
+                            <i class="bi bi-palette" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-info">Скоро</span>
+                                <span class="event-category">Веб-дизайн</span>
+                            </div>
+                            <h3 class="card-title h5 fw-bold event-title">Web Design Contest</h3>
+                            <p class="card-text text-body-secondary">Конкурс адаптивных лендингов. Тема объявляется в день старта.</p>
+                            <p class="event-date small mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>15 января 2027 г.</p>
+                            <button type="button" class="btn btn-primary w-100 mt-auto"
+                                    data-bs-toggle="modal" data-bs-target="#eventModal" data-event="design">
+                                Подробнее
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Карточка 6 -->
+                <div class="col-12 col-md-6 col-lg-4 event-col" data-category="meetup" data-status="closed">
+                    <article class="card event-card h-100 shadow-sm" style="--accent: 8, 145, 178;">
+                        <div class="card-header event-card__head border-0">
+                            <i class="bi bi-people" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge text-bg-secondary">Завершено</span>
+                                <span class="event-category">Встреча специалистов</span>
+                            </div>
+                            <h3 class="card-title h5 fw-bold event-title">IT Meetup</h3>
+                            <p class="card-text text-body-secondary">Разработчики из местных компаний рассказали о карьере, стажировках и первых шагах в профессии.</p>
+                            <p class="event-date small mb-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>28 ноября 2026 г.</p>
+                            <button type="button" class="btn btn-outline-secondary w-100 mt-auto"
+                                    data-bs-toggle="modal" data-bs-target="#eventModal" data-event="meetup">
+                                Подробнее
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Пустой результат поиска -->
+            <div class="text-center py-5 d-none" id="emptyState">
+                <i class="bi bi-emoji-neutral display-5 text-body-secondary" aria-hidden="true"></i>
+                <p class="mt-3 mb-3 text-body-secondary">По вашему запросу ничего не найдено.</p>
+                <button type="button" class="btn btn-outline-primary" id="resetFilters">Сбросить фильтры</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== О проекте ===================== -->
+    <section id="about" class="section py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-12 col-lg-6">
+                    <h2 class="section-title section-title--left fw-bold">О проекте</h2>
+                    <p class="lead">IT Pulse собирает в одном месте студенческие IT-события города.</p>
+                    <p class="text-body-secondary">
+                        Мы договариваемся с университетами, колледжами и компаниями, проверяем каждое событие
+                        и публикуем понятные условия участия. Здесь не нужно искать анонсы по десяткам чатов:
+                        выбираешь мероприятие, читаешь требования и записываешься за пару минут.
+                    </p>
+                    <ul class="list-unstyled about-list mt-4">
+                        <li><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>Практика на реальных задачах от компаний-партнёров</li>
+                        <li><i class="bi bi-people-fill" aria-hidden="true"></i>Команды собираются прямо на площадке, приходить можно одному</li>
+                        <li><i class="bi bi-award-fill" aria-hidden="true"></i>Сертификаты и призы, которые можно добавить в портфолио</li>
+                    </ul>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a href="#register" class="btn btn-success"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Записаться</a>
+                        <a href="#faq" class="btn btn-outline-primary">Частые вопросы</a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <img src="assets/img/about.svg" class="img-fluid w-100 rounded-4 shadow-sm about-img"
+                         alt="Иллюстрация: студенты работают за ноутбуками на IT-мероприятии" width="640" height="460">
+                </div>
+            </div>
+
+            <div class="row g-3 text-center mt-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat p-3 rounded-4 h-100">
+                        <div class="stat__value">40+</div>
+                        <div class="small text-body-secondary">мероприятий в год</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat p-3 rounded-4 h-100">
+                        <div class="stat__value">1 200</div>
+                        <div class="small text-body-secondary">участников</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat p-3 rounded-4 h-100">
+                        <div class="stat__value">15</div>
+                        <div class="small text-body-secondary">компаний-партнёров</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat p-3 rounded-4 h-100">
+                        <div class="stat__value">0 ₽</div>
+                        <div class="small text-body-secondary">стоимость участия</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Задание 9. Accordion ===================== -->
+    <section id="faq" class="section py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="section-title fw-bold">Часто задаваемые вопросы</h2>
+                <p class="text-body-secondary mb-0">Если ответа нет в списке, напишите нам на почту.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-9">
+                    <div class="accordion shadow-sm" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                                    Кто может участвовать в мероприятиях?
+                                </button>
+                            </h3>
+                            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Все студенты колледжей и вузов, которые интересуются информационными технологиями.
+                                    Направление подготовки и курс значения не имеют.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                                    Необходимо ли иметь опыт программирования?
+                                </button>
+                            </h3>
+                            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Для мастер-классов и встреч опыт не нужен. На хакатоне и Code Battle пригодятся базовые
+                                    знания любого языка программирования. Требования к каждому событию указаны в окне «Подробнее».
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                                    Сколько стоит участие?
+                                </button>
+                            </h3>
+                            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Все мероприятия на сайте бесплатные. Расходы на площадку, питание и призы берут на себя партнёры.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                                    Можно ли участвовать без команды?
+                                </button>
+                            </h3>
+                            <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да. Перед стартом хакатона проводится знакомство участников, где легко найти команду.
+                                    Code Battle и SQL Challenge проходят в личном зачёте.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqFive" aria-expanded="false" aria-controls="faqFive">
+                                    Выдаются ли сертификаты?
+                                </button>
+                            </h3>
+                            <div id="faqFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Каждый участник получает электронный сертификат в течение недели после события.
+                                    Победители и призёры получают дипломы.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Доп. задание. Форма регистрации ===================== -->
+    <section id="register" class="section py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="card border-0 shadow-sm register-card">
+                        <div class="card-body p-4 p-md-5">
+                            <h2 class="section-title section-title--left fw-bold">Регистрация на мероприятие</h2>
+                            <p class="text-body-secondary mb-4">Заполните форму, и мы пришлём подтверждение на почту. Поля со звёздочкой обязательны.</p>
+
+                            <div class="alert alert-success d-none" role="alert" id="registerSuccess">
+                                <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
+                                <span id="registerSuccessText">Заявка отправлена!</span>
+                            </div>
+
+                            <form id="registerForm" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label for="regName" class="form-label">Имя и фамилия *</label>
+                                        <input type="text" class="form-control" id="regName" name="name"
+                                               placeholder="Иван Петров" required minlength="3"
+                                               pattern="^[А-Яа-яЁёA-Za-z\s\-]{3,}$">
+                                        <div class="invalid-feedback">Введите имя буквами, не короче 3 символов.</div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="regEmail" class="form-label">Электронная почта *</label>
+                                        <input type="email" class="form-control" id="regEmail" name="email"
+                                               placeholder="student@mail.ru" required>
+                                        <div class="invalid-feedback">Укажите корректный адрес почты.</div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="regEvent" class="form-label">Мероприятие *</label>
+                                        <select class="form-select" id="regEvent" name="event" required>
+                                            <option value="" selected disabled>Выберите мероприятие</option>
+                                            <option value="hackathon">IT Hackathon, 15 декабря</option>
+                                            <option value="ai">AI Workshop, 18 декабря</option>
+                                            <option value="battle">Code Battle, 20 декабря</option>
+                                            <option value="sql">SQL Challenge, 24 декабря</option>
+                                            <option value="design">Web Design Contest, 15 января</option>
+                                        </select>
+                                        <div class="invalid-feedback">Выберите мероприятие из списка.</div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="regCourse" class="form-label">Курс обучения *</label>
+                                        <select class="form-select" id="regCourse" name="course" required>
+                                            <option value="" selected disabled>Выберите курс</option>
+                                            <option>1 курс</option>
+                                            <option>2 курс</option>
+                                            <option>3 курс</option>
+                                            <option>4 курс</option>
+                                            <option>Магистратура</option>
+                                        </select>
+                                        <div class="invalid-feedback">Укажите курс.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <span class="form-label d-block">Уровень подготовки</span>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="level" id="levelNew" value="Новичок" checked>
+                                            <label class="form-check-label" for="levelNew">Новичок</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="level" id="levelMid" value="Есть опыт">
+                                            <label class="form-check-label" for="levelMid">Есть опыт</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="level" id="levelPro" value="Уверенный">
+                                            <label class="form-check-label" for="levelPro">Уверенный</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="regComment" class="form-label">Комментарий</label>
+                                        <textarea class="form-control" id="regComment" name="comment" rows="3"
+                                                  maxlength="300" placeholder="Например, ищу команду для хакатона"></textarea>
+                                        <div class="form-text"><span id="commentCount">0</span>/300 символов</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="regAgree" required>
+                                            <label class="form-check-label" for="regAgree">
+                                                Согласен на обработку персональных данных *
+                                            </label>
+                                            <div class="invalid-feedback">Без согласия заявку отправить нельзя.</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                                        <button type="submit" class="btn btn-success px-4">
+                                            <i class="bi bi-send me-1" aria-hidden="true"></i>Отправить заявку
+                                        </button>
+                                        <button type="reset" class="btn btn-outline-secondary">Очистить</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===================== Задание 10. Footer ===================== -->
+<footer id="contacts" class="site-footer bg-dark text-white pt-5 pb-4" data-bs-theme="dark">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <a class="footer-brand d-inline-flex align-items-center gap-2 fw-bold fs-5 mb-2" href="#home">
+                    <span class="brand-mark"><i class="bi bi-activity" aria-hidden="true"></i></span>
+                    IT Pulse
+                </a>
+                <p class="text-white-50 mb-0">Афиша IT-мероприятий для студентов: хакатоны, мастер-классы, соревнования и встречи с практиками.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <h2 class="h6 text-uppercase fw-bold footer-heading">Навигация</h2>
+                <ul class="list-unstyled footer-links mb-0">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#events">Мероприятия</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#faq">Вопросы и ответы</a></li>
+                    <li><a href="#register">Регистрация</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-4">
+                <h2 class="h6 text-uppercase fw-bold footer-heading">Контакты</h2>
+                <ul class="list-unstyled footer-links mb-3">
+                    <li><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:itpulse@example.com">itpulse@example.com</a></li>
+                    <li><i class="bi bi-geo-alt me-2" aria-hidden="true"></i><span class="text-white-50">Студенческий кампус, корпус 2</span></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="#" class="social-link" aria-label="Telegram"><i class="bi bi-telegram" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="ВКонтакте"><i class="bi bi-chat-square-text" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                    <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <p class="text-center text-white-50 small mb-0">
+            © 2026 IT Pulse. Автор проекта: Шушанов Алишер
+        </p>
+    </div>
+</footer>
+
+<!-- Кнопка «Наверх» -->
+<a href="#home" class="btn btn-primary back-to-top shadow" id="backToTop" aria-label="Наверх">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+</a>
+
+<!-- ===================== Задание 8. Modal (общее, содержимое меняется скриптом) ===================== -->
+<div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title fs-5 fw-bold" id="eventModalLabel">Информация об участии</h2>
+                    <div class="small text-body-secondary mt-1" id="eventModalMeta"></div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3" id="eventModalStatus"></div>
+                <p id="eventModalDesc">Для участия в мероприятиях необходимо предварительно зарегистрироваться.</p>
+
+                <h3 class="h6 fw-bold mt-4"><i class="bi bi-list-check me-1 text-primary" aria-hidden="true"></i>Условия участия</h3>
+                <ul id="eventModalConditions" class="mb-0">
+                    <li>Участие бесплатное.</li>
+                    <li>Допускаются студенты всех курсов.</li>
+                    <li>Количество мест ограничено.</li>
+                </ul>
+
+                <h3 class="h6 fw-bold mt-4"><i class="bi bi-person-check me-1 text-primary" aria-hidden="true"></i>Требования к участникам</h3>
+                <ul id="eventModalRequirements" class="mb-0">
+                    <li>Студенческий билет.</li>
+                </ul>
+
+                <h3 class="h6 fw-bold mt-4"><i class="bi bi-clipboard-check me-1 text-primary" aria-hidden="true"></i>Регистрация</h3>
+                <p id="eventModalRegistration" class="mb-0">Регистрация через форму на сайте.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-success" id="eventModalRegister">
+                    <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Зарегистрироваться
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle 5.3.9 (включает Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+<!-- Собственный скрипт -->
+<script src="js/script.js"></script>
+</body>
+</html>
